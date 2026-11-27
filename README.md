@@ -21,7 +21,7 @@ Grab the latest `Reelay-<version>.apk` from the [Releases](../../releases) page 
 1. On the TV: **Settings → Device Preferences → About**, press **Build** 7 times, then enable
    **Developer options → USB debugging** (network debugging).
 2. On your computer: `adb connect <tv-ip>:5555` and accept the prompt on the TV.
-3. `adb install Reelay-1.0.0.apk`
+3. `adb install Reelay-1.0.1.apk`
 
 Requires Android 7.0+ (Android TV, Google TV, or any Android phone/tablet).
 

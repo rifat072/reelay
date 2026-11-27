@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.rifat072.reelay"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     // Release signing comes from Gradle properties (e.g. ~/.gradle/gradle.properties), never from the repo:
