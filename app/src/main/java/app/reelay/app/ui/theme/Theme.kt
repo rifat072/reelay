@@ -1,6 +1,12 @@
 package app.reelay.app.ui.theme
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -60,10 +66,35 @@ private val typography = Typography(
     labelSmall = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
 )
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ReelayTheme(content: @Composable () -> Unit) {
+    val marginPx = with(LocalDensity.current) { FOCUS_MARGIN.toPx() }
+    val bringIntoViewSpec = remember(marginPx) { FocusMarginBringIntoViewSpec(marginPx) }
     MaterialTheme(colorScheme = colors, typography = typography) {
-        // Text drawn outside a Surface would otherwise default to black on our dark background.
-        CompositionLocalProvider(LocalContentColor provides Palette.Text, content = content)
+        CompositionLocalProvider(
+            // Text drawn outside a Surface would otherwise default to black on our dark background.
+            LocalContentColor provides Palette.Text,
+            // Focused items grow when focused; keep a margin so they are never clipped at the screen edge.
+            LocalBringIntoViewSpec provides bringIntoViewSpec,
+            content = content,
+        )
+    }
+}
+
+private val FOCUS_MARGIN = 48.dp
+
+/** Scrolls lists just enough to show the focused item plus [marginPx] on each side. */
+@OptIn(ExperimentalFoundationApi::class)
+private class FocusMarginBringIntoViewSpec(private val marginPx: Float) : BringIntoViewSpec {
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+        val leading = offset - marginPx
+        val trailing = offset + size + marginPx
+        return when {
+            size + 2 * marginPx > containerSize -> leading
+            leading < 0f -> leading
+            trailing > containerSize -> trailing - containerSize
+            else -> 0f
+        }
     }
 }

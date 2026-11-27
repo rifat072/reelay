@@ -216,7 +216,7 @@ internal class RemoteHttpServer(
         }
         val media = runCommand {
             when {
-                !req.url.isNullOrBlank() -> deps.actions.playUrl(req.url, req.title, req.type, req.headers)
+                !req.url.isNullOrBlank() -> deps.actions.playUrl(req.url, req.title, req.type, req.headers, req.fromStart)
                 req.libraryId != null -> deps.actions.playLibraryItem(req.libraryId, req.fromStart)
                 else -> deps.actions.playRecent(req.recentId!!, req.fromStart)
             }

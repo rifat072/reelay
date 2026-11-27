@@ -14,6 +14,30 @@ no phone app, no typing URLs with a TV remote.
   embedded and external subtitles (SRT, VTT, ASS/SSA, TTML), friendly error messages.
 - **Private by default**: local-network only, PIN pairing, revocable devices.
 
+## Screenshots
+
+### On the TV
+
+| Home: QR code, PIN and your media | Recently played and library |
+| --- | --- |
+| ![Reelay home screen on Android TV](docs/screenshots/tv-home.png) | ![Recently played and library rows](docs/screenshots/tv-library.png) |
+
+| Player with D-pad controls and subtitles | Subtitle tracks, sync and size |
+| --- | --- |
+| ![Reelay player overlay](docs/screenshots/tv-player.jpg) | ![Subtitles side panel](docs/screenshots/tv-subtitles.jpg) |
+
+### Web remote
+
+<p>
+  <img src="docs/screenshots/web-phone.png" alt="Web remote on a phone" width="260">
+  &nbsp;
+  <img src="docs/screenshots/web-phone-tracks.png" alt="Audio and subtitle controls on a phone" width="260">
+</p>
+
+![Web remote on a computer](docs/screenshots/web-desktop.png)
+
+<sub>Video: <a href="https://mango.blender.org">Tears of Steel</a> © Blender Foundation, CC BY 3.0.</sub>
+
 ## Download
 
 Grab the latest `Reelay-<version>.apk` from the [Releases](../../releases) page and side-load it:
@@ -21,7 +45,7 @@ Grab the latest `Reelay-<version>.apk` from the [Releases](../../releases) page 
 1. On the TV: **Settings → Device Preferences → About**, press **Build** 7 times, then enable
    **Developer options → USB debugging** (network debugging).
 2. On your computer: `adb connect <tv-ip>:5555` and accept the prompt on the TV.
-3. `adb install Reelay-1.0.1.apk`
+3. `adb install Reelay-1.0.2.apk`
 
 Requires Android 7.0+ (Android TV, Google TV, or any Android phone/tablet).
 

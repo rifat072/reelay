@@ -85,6 +85,8 @@ import kotlinx.coroutines.delay
 
 private enum class PlayerPanel { AUDIO, SUBTITLES, SPEED, VOLUME }
 
+private val SIDE_PANEL_WIDTH = 440.dp
+
 private val MEDIA_KEYS = setOf(
     KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE,
     KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_MEDIA_NEXT,
@@ -240,7 +242,13 @@ fun PlayerScreen(vm: PlayerViewModel, onExit: () -> Unit) {
             .focusable(),
     ) {
         VideoSurface(vm, state.resizeMode)
-        SubtitleLayer(cues, state.subtitleScale, raised = controlsVisible && panel == null)
+        SubtitleLayer(
+            cues,
+            state.subtitleScale,
+            raised = controlsVisible && panel == null,
+            // Keep subtitles readable in the visible part of the video while a side panel is open.
+            modifier = Modifier.padding(end = if (panel != null) SIDE_PANEL_WIDTH else 0.dp),
+        )
 
         if (state.media != null && state.videoFormat == null && state.status in setOf(PlaybackStatus.PLAYING, PlaybackStatus.PAUSED)) {
             AudioOnlyArt(state)
@@ -353,7 +361,7 @@ private fun VideoSurface(vm: PlayerViewModel, resizeMode: ResizeMode) {
 }
 
 @Composable
-private fun SubtitleLayer(cues: List<androidx.media3.common.text.Cue>, scale: Float, raised: Boolean) {
+private fun SubtitleLayer(cues: List<androidx.media3.common.text.Cue>, scale: Float, raised: Boolean, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { context ->
             SubtitleView(context).apply {
@@ -372,11 +380,23 @@ private fun SubtitleLayer(cues: List<androidx.media3.common.text.Cue>, scale: Fl
             }
         },
         update = { view ->
-            view.setCues(cues)
+            // Positioned text cues (TTML/WebVTT) ignore the bottom padding; while the controls are up,
+            // drop their vertical position so they stack above the controls instead of hiding behind them.
+            view.setCues(
+                if (!raised) cues else cues.map { cue ->
+                    if (cue.bitmap == null && cue.line != androidx.media3.common.text.Cue.DIMEN_UNSET) {
+                        cue.buildUpon()
+                            .setLine(androidx.media3.common.text.Cue.DIMEN_UNSET, androidx.media3.common.text.Cue.TYPE_UNSET)
+                            .setLineAnchor(androidx.media3.common.text.Cue.TYPE_UNSET)
+                            .build()
+                    } else cue
+                },
+            )
             view.setFractionalTextSize(SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * scale)
-            view.setBottomPaddingFraction(if (raised) 0.26f else SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
+            // Keep subtitles clear of the seek bar and buttons while the overlay is visible.
+            view.setBottomPaddingFraction(if (raised) 0.32f else SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
         },
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
     )
 }
 
@@ -541,7 +561,7 @@ private fun SidePanel(title: String, content: LazyListScope.() -> Unit) {
     Column(
         Modifier
             .fillMaxHeight()
-            .width(440.dp)
+            .width(SIDE_PANEL_WIDTH)
             .background(Color(0xF0101219))
             .padding(horizontal = 28.dp, vertical = 32.dp),
     ) {
@@ -601,7 +621,7 @@ private fun SubtitlePanel(state: PlayerState, vm: PlayerViewModel, remoteUrl: St
                 selected = !state.subtitlesEnabled,
                 leading = if (!state.subtitlesEnabled) AppIcons.Check else AppIcons.Close,
                 onClick = { vm.disableSubtitles() },
-                modifier = Modifier.focusRequester(first),
+                modifier = if (state.subtitleTracks.none { it.selected }) Modifier.focusRequester(first) else Modifier,
             )
         }
         items(state.subtitleTracks, key = { it.id }) { track ->
@@ -611,6 +631,7 @@ private fun SubtitlePanel(state: PlayerState, vm: PlayerViewModel, remoteUrl: St
                 selected = track.selected,
                 leading = if (track.selected) AppIcons.Check else AppIcons.Subtitles,
                 onClick = { vm.selectSubtitle(track.id) },
+                modifier = if (track.selected) Modifier.focusRequester(first) else Modifier,
             )
         }
         if (state.subtitlesEnabled) {

@@ -84,20 +84,14 @@ button:disabled { cursor: default; opacity: 0.38; }
 .conn[data-state="connecting"] .dot { animation: pulse 1.2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.6); } 100% { box-shadow: 0 0 0 8px rgba(255, 181, 71, 0); } }
 
-/* Layout */
-.layout {
-  display: grid; gap: 14px; padding: 14px 16px 0; max-width: 1180px; margin: 0 auto;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "url" "now" "remote" "tracks" "upload" "library";
-}
-.area-url { grid-area: url; } .area-now { grid-area: now; } .area-remote { grid-area: remote; }
-.area-tracks { grid-area: tracks; } .area-upload { grid-area: upload; } .area-library { grid-area: library; }
+/* Layout: one column on phones (ordered for quick access), two independent columns on wide screens. */
+.layout { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 0; max-width: 1180px; margin: 0 auto; }
+.col { display: contents; }
+.area-url { order: 1; } .area-now { order: 2; } .area-remote { order: 3; }
+.area-tracks { order: 4; } .area-upload { order: 5; } .area-library { order: 6; }
 @media (min-width: 900px) {
-  .layout {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "url remote" "now remote" "now upload" "tracks upload" "tracks library" ". library";
-    align-items: start; padding-top: 20px; gap: 18px;
-  }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; padding-top: 20px; gap: 18px; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 }
 
 .card {

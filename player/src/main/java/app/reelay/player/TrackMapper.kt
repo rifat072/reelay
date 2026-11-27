@@ -141,41 +141,49 @@ internal object TrackMapper {
 
     fun codecName(format: Format): String? {
         val mime = if (format.sampleMimeType == "application/x-media3-cues") format.codecs else format.sampleMimeType
-        return when (mime?.lowercase()) {
-            null -> null
-            "audio/mp4a-latm" -> "AAC"
-            "audio/ac3" -> "Dolby Digital"
-            "audio/eac3" -> "Dolby Digital+"
-            "audio/eac3-joc" -> "Dolby Atmos"
-            "audio/ac4" -> "AC-4"
-            "audio/true-hd" -> "TrueHD"
-            "audio/vnd.dts" -> "DTS"
-            "audio/vnd.dts.hd", "audio/vnd.dts.hd;profile=lbr" -> "DTS-HD"
-            "audio/vnd.dts.uhd;profile=p2" -> "DTS:X"
-            "audio/mpeg" -> "MP3"
-            "audio/mpeg-l2" -> "MP2"
-            "audio/opus" -> "Opus"
-            "audio/vorbis" -> "Vorbis"
-            "audio/flac" -> "FLAC"
-            "audio/alac" -> "ALAC"
-            "audio/raw" -> "PCM"
-            "application/x-subrip" -> "SRT"
-            "text/x-ssa" -> "SSA/ASS"
-            "text/vtt" -> "WebVTT"
-            "application/ttml+xml" -> "TTML"
-            "application/pgs" -> "PGS"
-            "application/vobsub" -> "VobSub"
-            "application/dvbsubs" -> "DVB"
-            "application/cea-608", "application/cea-708" -> "CC"
-            "application/x-quicktime-tx3g" -> "TX3G"
-            "video/avc" -> "H.264"
-            "video/hevc" -> "HEVC"
-            "video/av01" -> "AV1"
-            "video/x-vnd.on2.vp9" -> "VP9"
-            "video/x-vnd.on2.vp8" -> "VP8"
-            "video/mpeg2" -> "MPEG-2"
-            "video/dolby-vision" -> "Dolby Vision"
-            else -> mime.substringAfter('/').uppercase().take(12)
-        }
+        val raw = mime?.lowercase()?.trim() ?: return null
+        // Exact match first (some DTS variants carry a profile), then ignore parameters like ";codecs=stpp".
+        val base = raw.split(';', ' ', ',').first()
+        return CODEC_NAMES[raw] ?: CODEC_NAMES[base]
+            ?: base.substringAfter('/').removePrefix("x-").uppercase().take(12)
     }
+
+    private val CODEC_NAMES = mapOf(
+        "audio/mp4a-latm" to "AAC",
+        "audio/ac3" to "Dolby Digital",
+        "audio/eac3" to "Dolby Digital+",
+        "audio/eac3-joc" to "Dolby Atmos",
+        "audio/ac4" to "AC-4",
+        "audio/true-hd" to "TrueHD",
+        "audio/vnd.dts" to "DTS",
+        "audio/vnd.dts.hd" to "DTS-HD",
+        "audio/vnd.dts.hd;profile=lbr" to "DTS Express",
+        "audio/vnd.dts.uhd;profile=p2" to "DTS:X",
+        "audio/mpeg" to "MP3",
+        "audio/mpeg-l2" to "MP2",
+        "audio/opus" to "Opus",
+        "audio/vorbis" to "Vorbis",
+        "audio/flac" to "FLAC",
+        "audio/alac" to "ALAC",
+        "audio/raw" to "PCM",
+        "application/x-subrip" to "SRT",
+        "text/x-ssa" to "SSA/ASS",
+        "text/vtt" to "WebVTT",
+        "application/x-mp4-vtt" to "WebVTT",
+        "application/ttml+xml" to "TTML",
+        "application/pgs" to "PGS",
+        "application/vobsub" to "VobSub",
+        "application/dvbsubs" to "DVB",
+        "application/cea-608" to "CC",
+        "application/cea-708" to "CC",
+        "application/x-mp4-cea-608" to "CC",
+        "application/x-quicktime-tx3g" to "TX3G",
+        "video/avc" to "H.264",
+        "video/hevc" to "HEVC",
+        "video/av01" to "AV1",
+        "video/x-vnd.on2.vp9" to "VP9",
+        "video/x-vnd.on2.vp8" to "VP8",
+        "video/mpeg2" to "MPEG-2",
+        "video/dolby-vision" to "Dolby Vision",
+    )
 }

@@ -24,6 +24,7 @@ class MediaActions(
         title: String? = null,
         type: StreamType = StreamType.AUTO,
         headers: Map<String, String> = emptyMap(),
+        fromStart: Boolean = false,
     ): MediaInfo {
         val parsed = MediaUris.parseRemoteUrl(rawUrl)
         val effectiveType = if (type == StreamType.AUTO) MediaUris.inferStreamType(parsed.url) else type
@@ -35,7 +36,7 @@ class MediaActions(
             streamType = effectiveType,
             headers = MediaUris.sanitizeHeaders(parsed.headers + headers),
         )
-        player.load(media)
+        player.load(media, listOf(media), if (fromStart) 0L else null)
         return media
     }
 

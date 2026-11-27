@@ -62,6 +62,7 @@
 </header>
 
 <main class="layout">
+ <div class="col col-main">
   <!-- Play a link -->
   <section class="card area-url" id="urlCard">
     <h2 class="card-title"><svg class="ic"><use href="#i-link"/></svg>Play a link</h2>
@@ -150,23 +151,6 @@
     </div>
   </section>
 
-  <!-- Remote -->
-  <section class="card area-remote" id="remoteCard">
-    <h2 class="card-title"><svg class="ic"><use href="#i-tv"/></svg>Remote</h2>
-    <div class="remote-grid">
-      <button class="pad" data-act="volUp"><svg class="ic"><use href="#i-volup"/></svg><span>Vol +</span></button>
-      <button class="pad accent" data-act="toggle" data-needs-media><svg class="ic"><use href="#i-play" class="pad-play-icon"/></svg><span>Play / Pause</span></button>
-      <button class="pad" data-act="mute"><svg class="ic"><use href="#i-mute"/></svg><span>Mute</span></button>
-      <button class="pad" data-act="volDown"><svg class="ic"><use href="#i-voldown"/></svg><span>Vol −</span></button>
-      <button class="pad" data-act="back10" data-needs-media><svg class="ic"><use href="#i-back10"/></svg><span>−10s</span></button>
-      <button class="pad" data-act="fwd10" data-needs-media><svg class="ic"><use href="#i-fwd10"/></svg><span>+10s</span></button>
-      <button class="pad" data-act="stop" data-needs-media><svg class="ic"><use href="#i-stop"/></svg><span>Stop</span></button>
-      <button class="pad" data-act="resize" data-needs-media><svg class="ic"><use href="#i-aspect"/></svg><span id="resizeText">Fit</span></button>
-      <button class="pad" data-act="home"><svg class="ic"><use href="#i-home"/></svg><span>TV home</span></button>
-    </div>
-    <button class="btn ghost block small show-player" data-act="showPlayer" data-needs-media>Show player on TV</button>
-  </section>
-
   <!-- Audio & subtitles -->
   <section class="card area-tracks" id="tracksCard">
     <h2 class="card-title"><svg class="ic"><use href="#i-sub"/></svg>Audio &amp; subtitles</h2>
@@ -203,6 +187,25 @@
     </div>
   </section>
 
+ </div>
+ <div class="col col-side">
+  <!-- Remote -->
+  <section class="card area-remote" id="remoteCard">
+    <h2 class="card-title"><svg class="ic"><use href="#i-tv"/></svg>Remote</h2>
+    <div class="remote-grid">
+      <button class="pad" data-act="volUp"><svg class="ic"><use href="#i-volup"/></svg><span>Vol +</span></button>
+      <button class="pad accent" data-act="toggle" data-needs-media><svg class="ic"><use href="#i-play" class="pad-play-icon"/></svg><span>Play / Pause</span></button>
+      <button class="pad" data-act="mute"><svg class="ic"><use href="#i-mute"/></svg><span>Mute</span></button>
+      <button class="pad" data-act="volDown"><svg class="ic"><use href="#i-voldown"/></svg><span>Vol −</span></button>
+      <button class="pad" data-act="back10" data-needs-media><svg class="ic"><use href="#i-back10"/></svg><span>−10s</span></button>
+      <button class="pad" data-act="fwd10" data-needs-media><svg class="ic"><use href="#i-fwd10"/></svg><span>+10s</span></button>
+      <button class="pad" data-act="stop" data-needs-media><svg class="ic"><use href="#i-stop"/></svg><span>Stop</span></button>
+      <button class="pad" data-act="resize" data-needs-media><svg class="ic"><use href="#i-aspect"/></svg><span id="resizeText">Fit</span></button>
+      <button class="pad" data-act="home"><svg class="ic"><use href="#i-home"/></svg><span>TV home</span></button>
+    </div>
+    <button class="btn ghost block small show-player" data-act="showPlayer" data-needs-media>Show player on TV</button>
+  </section>
+
   <!-- Upload -->
   <section class="card area-upload" id="uploadCard">
     <h2 class="card-title"><svg class="ic"><use href="#i-upload"/></svg>Send a file to the TV</h2>
@@ -231,6 +234,7 @@
       <div class="media-list" id="recentList"></div>
     </div>
   </section>
+ </div>
 </main>
 
 <nav class="dock" id="dock" aria-label="Quick controls" hidden>
