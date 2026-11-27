@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="apple-mobile-web-app-title" content="Reelay">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Reelay</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
+  <symbol id="i-back10" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2" text-anchor="middle" font-size="6.6" font-weight="700" font-family="system-ui,sans-serif">10</text></symbol>
+  <symbol id="i-fwd10" viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.2" text-anchor="middle" font-size="6.6" font-weight="700" font-family="system-ui,sans-serif">10</text></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></symbol>
+  <symbol id="i-volup" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M17 8v3h-3v2h3v3h2v-3h3v-2h-3V8z"/></symbol>
+  <symbol id="i-voldown" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M14 11h8v2h-8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18v12z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M3.9 12A3.1 3.1 0 0 1 7 8.9h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
+  <symbol id="i-sub" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M12 3v9.28A4.5 4.5 0 1 0 15 16.5V7h4V3h-7z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-movie" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4h-4z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="i-aspect" viewBox="0 0 24 24"><path d="M19 12h-2v3h-3v2h5v-5zM7 9h3V7H5v5h2V9zm14-6H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16.01H3V4.99h18v14.02z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><path d="M19 2h-4.18A3 3 0 0 0 12 0a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 18H5V4h2v3h10V4h2v16z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"><svg class="ic"><use href="#i-tv"/></svg></span>
+    <div class="brand-text">
+      <strong>Reelay</strong>
+      <span id="deviceName" class="muted small">Connecting…</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn ghost" id="fullscreenBtn" data-act="fullscreen" title="Full screen" hidden><svg class="ic"><use href="#i-full"/></svg></button>
+    <div class="conn" id="conn" data-state="connecting" role="status" aria-live="polite">
+      <span class="dot"></span><span id="connText">Connecting</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Play a link -->
+  <section class="card area-url" id="urlCard">
+    <h2 class="card-title"><svg class="ic"><use href="#i-link"/></svg>Play a link</h2>
+    <form id="urlForm" novalidate autocomplete="off">
+      <div class="url-field">
+        <input id="urlInput" class="input input-lg" type="url" inputmode="url" list="urlHistory"
+               placeholder="Paste a video link (MP4, M3U8, MPD…)" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="button" class="icon-btn ghost paste" id="pasteBtn" data-act="paste" title="Paste" hidden><svg class="ic"><use href="#i-paste"/></svg></button>
+        <button type="button" class="icon-btn ghost clear" id="clearUrlBtn" data-act="clearUrl" title="Clear" hidden><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <datalist id="urlHistory"></datalist>
+      <details class="advanced">
+        <summary>Options</summary>
+        <div class="advanced-grid">
+          <label class="field"><span>Title</span><input id="titleInput" class="input" type="text" placeholder="Optional"></label>
+          <label class="field"><span>Format</span>
+            <select id="typeInput" class="input">
+              <option value="AUTO">Auto detect</option>
+              <option value="HLS">HLS (.m3u8)</option>
+              <option value="DASH">DASH (.mpd)</option>
+              <option value="PROGRESSIVE">File (MP4, MKV, WebM…)</option>
+              <option value="RTSP">RTSP</option>
+            </select>
+          </label>
+          <label class="field field-wide"><span>HTTP headers <em class="muted">one per line, e.g. Referer: https://site.com</em></span>
+            <textarea id="headersInput" class="input" rows="2" placeholder="Referer: https://example.com&#10;User-Agent: Mozilla/5.0"></textarea>
+          </label>
+        </div>
+      </details>
+      <p class="form-error" id="urlError" hidden></p>
+      <button class="btn primary btn-lg block" type="submit" id="playUrlBtn">
+        <svg class="ic"><use href="#i-play"/></svg><span>Play on TV</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Now playing -->
+  <section class="card area-now now" id="nowCard" data-status="IDLE">
+    <div class="now-head">
+      <div class="now-art" id="nowArt"><svg class="ic"><use href="#i-movie"/></svg></div>
+      <div class="now-meta">
+        <div class="chips">
+          <span class="chip status" id="statusChip">Stopped</span>
+          <span class="chip live" id="liveChip" hidden>LIVE</span>
+          <span class="chip subtle" id="formatChip" hidden></span>
+        </div>
+        <h1 class="now-title" id="nowTitle">Nothing playing</h1>
+        <p class="now-source muted" id="nowSource">Paste a link or upload a file to start.</p>
+      </div>
+    </div>
+
+    <div class="banner error" id="errorBanner" hidden>
+      <span id="errorText"></span>
+      <button class="btn small" data-act="retry"><svg class="ic"><use href="#i-retry"/></svg>Retry</button>
+    </div>
+    <div class="banner warn" id="warningBanner" hidden></div>
+
+    <div class="progress" id="progressRow">
+      <span class="time" id="posText">0:00</span>
+      <div class="range-wrap">
+        <div class="range-buffer" id="bufferBar"></div>
+        <input type="range" id="seekRange" class="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      </div>
+      <span class="time right" id="durText">0:00</span>
+    </div>
+
+    <div class="transport">
+      <button class="icon-btn" data-act="prev" data-needs-media id="prevBtn" title="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+      <button class="icon-btn lg" data-act="back10" data-needs-media title="Back 10 seconds"><svg class="ic"><use href="#i-back10"/></svg></button>
+      <button class="play-btn" data-act="toggle" data-needs-media id="playBtn" title="Play / Pause">
+        <svg class="ic"><use href="#i-play" id="playIcon"/></svg>
+      </button>
+      <button class="icon-btn lg" data-act="fwd10" data-needs-media title="Forward 10 seconds"><svg class="ic"><use href="#i-fwd10"/></svg></button>
+      <button class="icon-btn" data-act="next" data-needs-media id="nextBtn" title="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+    </div>
+
+    <div class="volume-row">
+      <button class="icon-btn" data-act="mute" id="muteBtn" title="Mute"><svg class="ic"><use href="#i-vol" id="muteIcon"/></svg></button>
+      <input type="range" id="volumeRange" class="range" min="0" max="100" value="50" aria-label="Volume">
+      <span class="vol-value" id="volText">50</span>
+    </div>
+
+    <div class="speed-row">
+      <span class="muted small">Speed</span>
+      <div class="segmented" id="speedGroup"></div>
+    </div>
+  </section>
+
+  <!-- Remote -->
+  <section class="card area-remote" id="remoteCard">
+    <h2 class="card-title"><svg class="ic"><use href="#i-tv"/></svg>Remote</h2>
+    <div class="remote-grid">
+      <button class="pad" data-act="volUp"><svg class="ic"><use href="#i-volup"/></svg><span>Vol +</span></button>
+      <button class="pad accent" data-act="toggle" data-needs-media><svg class="ic"><use href="#i-play" class="pad-play-icon"/></svg><span>Play / Pause</span></button>
+      <button class="pad" data-act="mute"><svg class="ic"><use href="#i-mute"/></svg><span>Mute</span></button>
+      <button class="pad" data-act="volDown"><svg class="ic"><use href="#i-voldown"/></svg><span>Vol −</span></button>
+      <button class="pad" data-act="back10" data-needs-media><svg class="ic"><use href="#i-back10"/></svg><span>−10s</span></button>
+      <button class="pad" data-act="fwd10" data-needs-media><svg class="ic"><use href="#i-fwd10"/></svg><span>+10s</span></button>
+      <button class="pad" data-act="stop" data-needs-media><svg class="ic"><use href="#i-stop"/></svg><span>Stop</span></button>
+      <button class="pad" data-act="resize" data-needs-media><svg class="ic"><use href="#i-aspect"/></svg><span id="resizeText">Fit</span></button>
+      <button class="pad" data-act="home"><svg class="ic"><use href="#i-home"/></svg><span>TV home</span></button>
+    </div>
+    <button class="btn ghost block small show-player" data-act="showPlayer" data-needs-media>Show player on TV</button>
+  </section>
+
+  <!-- Audio & subtitles -->
+  <section class="card area-tracks" id="tracksCard">
+    <h2 class="card-title"><svg class="ic"><use href="#i-sub"/></svg>Audio &amp; subtitles</h2>
+    <div class="track-section">
+      <h3 class="section-label"><svg class="ic"><use href="#i-audio"/></svg>Audio</h3>
+      <div class="track-list" id="audioList"><p class="empty">Start playback to see audio tracks.</p></div>
+    </div>
+    <div class="track-section">
+      <h3 class="section-label"><svg class="ic"><use href="#i-sub"/></svg>Subtitles</h3>
+      <div class="track-list" id="subtitleList"><p class="empty">Start playback to see subtitles.</p></div>
+      <button class="btn ghost small" data-act="uploadSubtitle" data-needs-media>
+        <svg class="ic"><use href="#i-upload"/></svg>Load subtitle file (SRT, VTT, ASS)
+      </button>
+    </div>
+    <label class="check"><input type="checkbox" id="makeDefault"><span>Remember my selection as the default language</span></label>
+    <div class="adjust" id="syncAdjust">
+      <div class="adjust-head"><span>Subtitle sync</span><span class="adjust-value" id="syncValue">0.0 s</span></div>
+      <div class="adjust-buttons">
+        <button class="btn small" data-act="syncDelta" data-delta="-500" data-needs-media>−0.5s</button>
+        <button class="btn small" data-act="syncDelta" data-delta="-100" data-needs-media>−0.1s</button>
+        <button class="btn small ghost" data-act="syncReset" data-needs-media>Reset</button>
+        <button class="btn small" data-act="syncDelta" data-delta="100" data-needs-media>+0.1s</button>
+        <button class="btn small" data-act="syncDelta" data-delta="500" data-needs-media>+0.5s</button>
+      </div>
+      <p class="hint" id="syncHint">Positive values delay subtitles; negative values show them earlier.</p>
+    </div>
+    <div class="adjust">
+      <div class="adjust-head"><span>Subtitle size</span><span class="adjust-value" id="sizeValue">100%</span></div>
+      <div class="adjust-buttons">
+        <button class="btn small" data-act="sizeDelta" data-delta="-0.1">A−</button>
+        <button class="btn small ghost" data-act="sizeReset">Reset</button>
+        <button class="btn small" data-act="sizeDelta" data-delta="0.1">A+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload -->
+  <section class="card area-upload" id="uploadCard">
+    <h2 class="card-title"><svg class="ic"><use href="#i-upload"/></svg>Send a file to the TV</h2>
+    <label class="dropzone" id="dropzone" tabindex="0">
+      <input type="file" id="fileInput" multiple hidden>
+      <svg class="ic xl"><use href="#i-upload"/></svg>
+      <strong>Choose files or drag them here</strong>
+      <span class="muted small" id="uploadLimits">Videos, music and subtitles.</span>
+    </label>
+    <input type="file" id="subtitleInput" accept=".srt,.vtt,.webvtt,.ass,.ssa,.ttml,.dfxp" hidden>
+    <label class="check"><input type="checkbox" id="playAfterUpload" checked><span>Play on TV when the upload finishes</span></label>
+    <div class="upload-list" id="uploadList"></div>
+  </section>
+
+  <!-- Library -->
+  <section class="card area-library" id="libraryCard">
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-act="tab" data-tab="library" id="tabLibrary">Library</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="recent" id="tabRecent">Recently played</button>
+    </div>
+    <div id="libraryPane">
+      <p class="muted small storage" id="storageText"></p>
+      <div class="media-list" id="libraryList"></div>
+    </div>
+    <div id="recentPane" hidden>
+      <div class="media-list" id="recentList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" id="dock" aria-label="Quick controls" hidden>
+  <button class="icon-btn" data-act="back10" data-needs-media title="Back 10 seconds"><svg class="ic"><use href="#i-back10"/></svg></button>
+  <button class="play-btn sm" data-act="toggle" data-needs-media title="Play / Pause"><svg class="ic"><use href="#i-play" class="dock-play-icon"/></svg></button>
+  <button class="icon-btn" data-act="fwd10" data-needs-media title="Forward 10 seconds"><svg class="ic"><use href="#i-fwd10"/></svg></button>
+  <span class="dock-sep"></span>
+  <button class="icon-btn" data-act="volDown" title="Volume down"><svg class="ic"><use href="#i-voldown"/></svg></button>
+  <button class="icon-btn" data-act="volUp" title="Volume up"><svg class="ic"><use href="#i-volup"/></svg></button>
+</nav>
+
+<div class="drop-overlay" id="dropOverlay" hidden>
+  <div><svg class="ic xl"><use href="#i-upload"/></svg><p>Drop to send to the TV</p></div>
+</div>
+
+<div class="modal" id="pairModal" hidden role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+  <form class="modal-card" id="pairForm" novalidate>
+    <span class="brand-mark big"><svg class="ic"><use href="#i-tv"/></svg></span>
+    <h2 id="pairTitle">Pair with your TV</h2>
+    <p class="muted">Enter the PIN shown on the TV's home screen.</p>
+    <input id="pinInput" class="input pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+           autocomplete="one-time-code" placeholder="••••" aria-label="PIN">
+    <p class="form-error" id="pairError" hidden></p>
+    <button class="btn primary btn-lg block" type="submit">Pair</button>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
